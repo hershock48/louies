@@ -62,8 +62,10 @@ export const site = {
 
 export const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}`;
 
-export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  `${site.name}, ${fullAddress}`,
+/* Directions to the address alone: a search for the name plus the address can
+   open a list, or somebody else's listing. */
+export const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+  fullAddress,
 )}`;
 
 export const mapsEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(
